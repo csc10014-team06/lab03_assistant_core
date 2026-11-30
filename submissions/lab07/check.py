@@ -3,6 +3,7 @@
     python submissions/lab07/check.py long_th        # one member, detailed
     python submissions/lab07/check.py --all          # every member, one line each (Tech Lead)
 
+Tasks: T1 practice, T2 usability checklist, T3 user test (the tutorial's H1), H2 PAIR reflection.
 T1 needs Streamlit, so run it with the Lab 7 venv (``lab07/starter/.venv``). Exit code 0 = every task passes.
 """
 
@@ -95,6 +96,22 @@ def check_t3(folder: Path) -> Item:
     return Item(name, not problems, "; ".join(problems) or f"{len(filled)} observations")
 
 
+def check_h2(folder: Path) -> Item:
+    """H2 (Lab 7 tutorial p. 15): two sentences from the Google PAIR Guidebook chapters Feedback + Control and
+    Errors + Graceful Failure — one idea applied in this lab, one idea you would add."""
+    name = "H2 PAIR reflection"
+    path = folder / "h2_reflection.md"
+    if not path.exists():
+        return Item(name, False, "h2_reflection.md missing (2 sentences: one PAIR idea applied, one you would add)")
+    text = re.sub(r"<!--.*?-->", "", path.read_text(encoding="utf-8"), flags=re.DOTALL)
+    paragraphs = [p.strip() for p in re.split(r"\n\s*\n", text) if p.strip() and not p.strip().startswith("#")]
+    if "TODO" in text:
+        return Item(name, False, "replace the TODO text")
+    if len(paragraphs) < 2 or sum(len(p.split()) for p in paragraphs) < 20:
+        return Item(name, False, "write the 2 sentences (one idea applied, one idea you would add), each in its own paragraph")
+    return Item(name, True, f"{len(paragraphs)} paragraphs")
+
+
 def check_hygiene(folder: Path) -> Item:
     found = {p.name for p in folder.iterdir() if p.name in FORBIDDEN or p.suffix == ".db"}
     tracked = run(["git", "ls-files", "--", str(folder)], ROOT).stdout.split()
@@ -106,7 +123,7 @@ def check_member(member: str) -> list[Item]:
     folder = HERE / member
     if not folder.is_dir():
         raise SystemExit(f"no folder {folder}")
-    return [check_t1(folder), check_t2(folder), check_t3(folder), check_hygiene(folder)]
+    return [check_t1(folder), check_t2(folder), check_t3(folder), check_h2(folder), check_hygiene(folder)]
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -117,7 +134,7 @@ def main(argv: list[str] | None = None) -> int:
     if not args.member and not args.all:
         ap.error("give a member name or --all")
     if args.all:
-        print("| member | T1 | T2 | T3 | hygiene |\n|---|---|---|---|---|")
+        print("| member | T1 | T2 | T3 (H1) | H2 | hygiene |\n|---|---|---|---|---|---|")
         results = {m: check_member(m) for m in MEMBERS}
         for m, items in results.items():
             print(f"| {m} | " + " | ".join("✅" if i.ok else "❌" for i in items) + " |")

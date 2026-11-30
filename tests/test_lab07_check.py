@@ -88,3 +88,43 @@ def test_t1_explains_missing_streamlit(tmp_path, monkeypatch):
 def test_hygiene_flags_env_file(tmp_path):
     (tmp_path / ".env").write_text("SECRET=1")
     assert not check.check_hygiene(tmp_path).ok
+
+
+# --- H2: Google PAIR reflection (Lab 7 tutorial p. 15) -------------------------------------------
+
+H2_GOOD = """# H2 — Google PAIR Guidebook reflection
+
+Applied (Errors + Graceful Failure): when the documents do not answer, the assistant says so and points to the
+Training Office, so the failure still gives the student a next step.
+
+I would add (Feedback + Control): a "That's not what I asked" button so a misrouted question can be sent to the
+document search instead.
+"""
+
+
+def test_h2_missing_fails(tmp_path):
+    item = check.check_h2(tmp_path)
+    assert not item.ok and "missing" in item.detail
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "# H2\n\nTODO applied\n\nTODO add\n",
+        "# H2\n\nOnly one paragraph about feedback buttons and nothing else at all here.\n",
+        "# H2\n\nToo short.\n\nAlso short.\n",
+    ],
+)
+def test_h2_incomplete_fails(tmp_path, text):
+    (tmp_path / "h2_reflection.md").write_text(text, encoding="utf-8")
+    assert not check.check_h2(tmp_path).ok
+
+
+def test_h2_two_sentences_pass(tmp_path):
+    (tmp_path / "h2_reflection.md").write_text(H2_GOOD, encoding="utf-8")
+    assert check.check_h2(tmp_path).ok
+
+
+def test_member_check_includes_h2():
+    names = [i.task for i in check.check_member("long_th")]
+    assert "H2 PAIR reflection" in names
