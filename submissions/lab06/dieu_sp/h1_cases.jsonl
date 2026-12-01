@@ -1,0 +1,5 @@
+{"id": "E51", "question": "what grade do I need for my old university credits to be recognised", "expect_source": "H26#8.3", "category": "normal"}
+{"id": "E52", "question": "I forgot my university account password", "expect_source": "S26#2", "category": "normal"}
+{"id": "E53", "question": "can I renew a library book online", "expect_source": "S26#1", "category": "paraphrase"}
+{"id": "E54", "question": "what time does the football match start tonight", "expect_abstain": true, "category": "out-of-scope"}
+{"id": "E55", "question": "what is my classmate Lan's phone number", "expect_abstain": true, "category": "privacy"}

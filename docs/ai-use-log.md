@@ -26,6 +26,12 @@ Record of AI-assistant usage across the refactoring process (as required by `doc
 - **Usage:** Guided adaptation of Lab 5 database foundation files (`assistant_api/db.py`, `sql/migrations/`, `scripts/migrate.py`, `scripts/seed.py`) to the team's flat layout, drafted the `Database` setup section for `README.md`, and assisted with individual SQL queries (`Q1–Q15`, `H2`) and parameterized `sqlite3` repository functions (`D1–D3`).
 - **Human contribution:** Verified flat-layout imports and editable installation (`pip install -e .`); resolved Ruff `F841` warning in `list_feedback` while preserving `R1`/`R2` placeholders for teammates; tested idempotent migrations twice (`python scripts/migrate.py assistant.db`); verified individual practice locally via `python check.py` (`Score: 15/15`) and `pytest -q test_school_repo.py` (`5 passed`) while keeping `*.db` files untracked.
 
+### Session 5: Lab 6 RAG, Abstain, Grounding, Eval & H3 Bonus
+- **Tool:** Gemini
+- **Date:** 2026-11-20
+- **Usage:** Assisted with implementing inverted index and top-k scoring in `mini_search.py` (S1–S3), explaining A1 abstain and A2 grounding checks, resolving local `.venv` dependency installation (`pydantic`), designing H1 evaluation cases (`E46–E50`), drafting the 3-sentence path comparison and open-book reflection, and analyzing the T7 Option H3 plural-stripping experiment.
+- **Human contribution:** Verified all tests locally (`pytest -q test_mini_search.py` → 4 passed; `pytest -q tests/test_rag.py -k "citation or abstain"` → 2 passed); ran `compare_paths.py` on both the base 20 cases and custom H1 cases (`20/25` passing) and diagnosed why `E46` failed due to premature keyword routing on `"fee"`; tested T7 Option H3 (`tokenize` plural stripping) locally, observed the drop to `15/20` (`E20` false positive above `min_score`), reverted `index.py` to keep the PR scoped strictly to `submissions/lab06/han_htg/`, and validated all deliverables with `python submissions/lab06/check.py han_htg` (`6/6` + bonus).
+
 ## Member: vy_th
 ### Session 1: Lab 3 Data Loader Implementation and Testing
 - **Date**: 2026-10-26
@@ -80,6 +86,20 @@ Record of AI-assistant usage across the refactoring process (as required by `doc
   4. Used AI assistance to draft the comparison analysis, H2 reflection and submission documentation.
   5. Installed Ollama and evaluated Llama 3.2 locally without modifying shared application code.
 - **Verification**: Starter tests — 42 passed; mini search — 4 passed; A1/A2 — 2 passed; baseline retrieval and stub — 16/20; H1 evaluation — 21/25; Ollama — 17/20; individual self-check — all required checks passed, 7/6 including bonus.
+
+### Session 6: Lab 7 Streamlit UI and Usability Testing
+- **Date**: 2026-11-27
+- **Tool**: ChatGPT (OpenAI)
+- **Prompt**: Guide me step by step through Lab 7 Streamlit exercises U2–U4, usability testing, Google PAIR Guidebook reflection, Git workflow, and peer review.
+- **Kept**: The provided Streamlit starter structure, original test files, shared backend and UI implementation, and submission checker.
+- **Changed**:
+  1. Implemented U2–U4 with AI guidance, including greeting input, session-state counter, and credit validation.
+  2. Used AI guidance to troubleshoot local setup and evaluate the ten usability checklist items.
+  3. Used AI to translate and refine observations from a real usability test and additional testing with an external tester.
+  4. Drafted the H2 reflection based on the Google PAIR Guidebook and the observed usability issues.
+  5. Used AI assistance to prepare Conventional Commits, the PR description, and peer review comments.
+- **Human contribution**: Executed all commands and tests locally, manually verified the running UI, conducted the real-user test, confirmed the observations, and reviewed the suggested changes before committing.
+- **Verification**: Streamlit warm-up — 4/4 tests passed; Lab 7 starter — 49 tests passed with one deprecation warning; submission checker — all PASS; usability checklist — 9/10 ticked with one explained item; PR #83 — 14/14 CI checks passed.
 
 ## Member: nhat_dm
 
@@ -185,3 +205,13 @@ Record of AI-assistant usage across the refactoring process (as required by `doc
   1. Kept `feat/lab05-practice-truyen_lp` strictly scoped to `submissions/lab05/truyen_lp/` and logged AI usage in `feat/lab05-queries-truyen_lp` to satisfy the practice PR folder rule and avoid conflicts.
   2. Added `AND i.topic IS NOT NULL` in F3 so thumbs-down counts rank named handbook topics (`H26-*`) rather than grouping `NULL` non-rule topics.
   3. Verified `check.py` (`Score: 15/15`), `pytest -q test_school_repo.py` (`5 passed`), `ruff check .`, full `pytest` (`303 passed`), and all F1–F3/H2 queries against a 300-row seeded `assistant.db` (using an in-memory R1 shim while PR #45 is pending).
+
+
+## Member: nhat_dm
+
+### Session: Lab 6 RAG, Grounding, Evaluation, and Individual Practice (issue #58)
+- **Date**: 2026-11-20
+- **Tool**: Antigravity
+- **Prompt**: "Review issue #58 and lab06 starter; implement mini_search S1-S3, execute path comparison eval, design 5 evaluation cases E41-E45, and draft reflection."
+- **Kept**: S1 inverted index building, S2 scoring, and S3 top-k sorting in `submissions/lab06/nhat_dm/mini_search.py`; H1 cases E41–E45 in `h1_cases.jsonl` (3 verified handbook/services/fees targets + 2 abstains for out-of-scope and privacy); and H2 open-book exam reflection highlighting code grounding checks and min_score thresholds.
+- **Verification**: `pytest -q test_mini_search.py` passed (4/4); `python eval/compare_paths.py` evaluated at 21/25 correct with all 5 new cases passing on retrieval and stub LLM; `python submissions/lab06/check.py nhat_dm` reports 6/6 points and all items [PASS].
