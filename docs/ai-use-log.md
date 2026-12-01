@@ -26,6 +26,12 @@ Record of AI-assistant usage across the refactoring process (as required by `doc
 - **Usage:** Guided adaptation of Lab 5 database foundation files (`assistant_api/db.py`, `sql/migrations/`, `scripts/migrate.py`, `scripts/seed.py`) to the team's flat layout, drafted the `Database` setup section for `README.md`, and assisted with individual SQL queries (`Q1–Q15`, `H2`) and parameterized `sqlite3` repository functions (`D1–D3`).
 - **Human contribution:** Verified flat-layout imports and editable installation (`pip install -e .`); resolved Ruff `F841` warning in `list_feedback` while preserving `R1`/`R2` placeholders for teammates; tested idempotent migrations twice (`python scripts/migrate.py assistant.db`); verified individual practice locally via `python check.py` (`Score: 15/15`) and `pytest -q test_school_repo.py` (`5 passed`) while keeping `*.db` files untracked.
 
+### Session 5: Lab 6 RAG, Abstain, Grounding, Eval & H3 Bonus
+- **Tool:** Gemini
+- **Date:** 2026-11-20
+- **Usage:** Assisted with implementing inverted index and top-k scoring in `mini_search.py` (S1–S3), explaining A1 abstain and A2 grounding checks, resolving local `.venv` dependency installation (`pydantic`), designing H1 evaluation cases (`E46–E50`), drafting the 3-sentence path comparison and open-book reflection, and analyzing the T7 Option H3 plural-stripping experiment.
+- **Human contribution:** Verified all tests locally (`pytest -q test_mini_search.py` → 4 passed; `pytest -q tests/test_rag.py -k "citation or abstain"` → 2 passed); ran `compare_paths.py` on both the base 20 cases and custom H1 cases (`20/25` passing) and diagnosed why `E46` failed due to premature keyword routing on `"fee"`; tested T7 Option H3 (`tokenize` plural stripping) locally, observed the drop to `15/20` (`E20` false positive above `min_score`), reverted `index.py` to keep the PR scoped strictly to `submissions/lab06/han_htg/`, and validated all deliverables with `python submissions/lab06/check.py han_htg` (`6/6` + bonus).
+
 ## Member: vy_th
 ### Session 1: Lab 3 Data Loader Implementation and Testing
 - **Date**: 2026-10-26
@@ -68,6 +74,20 @@ Record of AI-assistant usage across the refactoring process (as required by `doc
 - **Changed**: Added database initialization, response latency measurement, and interaction metadata recording without storing raw messages. Added a persistence test using temporary SQLite.
 - **Verification**: Full pytest — 304 passed; Ruff — all checks passed.
 
+### Session 6: Lab 7 Streamlit UI and Usability Testing
+- **Date**: 2026-11-27
+- **Tool**: ChatGPT (OpenAI)
+- **Prompt**: Guide me step by step through Lab 7 Streamlit exercises U2–U4, usability testing, Google PAIR Guidebook reflection, Git workflow, and peer review.
+- **Kept**: The provided Streamlit starter structure, original test files, shared backend and UI implementation, and submission checker.
+- **Changed**:
+  1. Implemented U2–U4 with AI guidance, including greeting input, session-state counter, and credit validation.
+  2. Used AI guidance to troubleshoot local setup and evaluate the ten usability checklist items.
+  3. Used AI to translate and refine observations from a real usability test and additional testing with an external tester.
+  4. Drafted the H2 reflection based on the Google PAIR Guidebook and the observed usability issues.
+  5. Used AI assistance to prepare Conventional Commits, the PR description, and peer review comments.
+- **Human contribution**: Executed all commands and tests locally, manually verified the running UI, conducted the real-user test, confirmed the observations, and reviewed the suggested changes before committing.
+- **Verification**: Streamlit warm-up — 4/4 tests passed; Lab 7 starter — 49 tests passed with one deprecation warning; submission checker — all PASS; usability checklist — 9/10 ticked with one explained item; PR #83 — 14/14 CI checks passed.
+
 ## Member: nhat_dm
 
 ### Session 1: Lab 4 Service Bridge & Data Models
@@ -80,6 +100,19 @@ Record of AI-assistant usage across the refactoring process (as required by `doc
   2. Isolated CLI commands (`save`, `history`, `stats`) from HTTP execution to prevent unauthorized filesystem access or internal state leaks.
   3. Ensured `handle()` and all Week 3 tests remain completely untouched and green.
 
+### Session 2: Lab 5 Team Persistence Tests
+- **Date**: 2026-11-13
+- **Tool**: Antigravity (Gemini 3.8 Flash Medium)
+- **Prompt**: Implement tests/test_persistence.py covering restart persistence, 404 on unrecorded request_id, duplicate request_id handling, session hashing, raw session privacy, and idempotent migration execution.
+- **Kept**: Contract for Repository and FastAPI application endpoints; tested against temporary SQLite databases using tmp_path.
+- **Changed**:
+  1. Verified that feedback created in one app instance persists in SQLite across restart to a new app instance.
+  2. Verified that submitting feedback for unknown request_id returns 404 and writes zero rows to feedback table.
+  3. Tested duplicate feedback submissions for the same request_id, preserving multiple entries with distinct auto-incremented IDs.
+  4. Tested session hashing determinism and salt-dependence (multiple interactions within same session create 1 ChatSession row).
+  5. Verified that raw session IDs and message text are never stored in the database.
+  6. Verified that scripts/migrate.py runs multiple times safely without errors.
+- **Verification**: All 316 tests green in pytest; Ruff check clean.
 ### Session 2: Lab 5 Individual SQL & Python Practice
 - **Date**: 2026-11-13
 - **Tool**: Antigravity (Gemini 3.8 Flash Medium)
@@ -105,6 +138,49 @@ Record of AI-assistant usage across the refactoring process (as required by `doc
 - **Kept**: The starter's 3-line T2 body (in-memory `feedback_store`, `id = len + 1`, UTC `created_at`) and the 1-line T3 body relying on the existing `require_admin` dependency.
 - **Changed**: Added the missing `datetime` import, removed the now-unused `noqa`, pasted the starter's `test_feedback_roundtrip` and `test_feedback_rating_out_of_range` unchanged into `tests/test_api.py`, filled the feedback rows of `worksheets/api_contract.md`, and verified 201 / 422 / 401 / 200 with `api-tests/curl_tests.sh`.
 
+## Member: dieu_sp
+
+### Session: Lab 5 practice (Part A) and feedback persistence R1/R2 (Part B)
+- **Date**: 2026-11-13
+- **Tool**: Claude Code (Claude Opus 5.5)
+- **Prompt**: Complete issue #32 following `docs/team-plan-lab05.md`: individual practice in `submissions/lab05/dieu_sp/`, then R1 `add_feedback` / R2 `list_feedback` and replace the in-memory `feedback_store`.
+- **Kept**: The starter's R1 body (add, commit, refresh, return) and its `create_app(..., repo=None)` wiring; the starter's `test_feedback_roundtrip` shape.
+- **Changed**: R2 sorts by `created_at DESC, id DESC` so rows saved in the same clock tick keep a stable order; the default repository uses our `db_url` and `require_hash_salt()` settings; API tests use an in-memory database; added tests for the 404 and newest-first order; updated the feedback rows of `worksheets/api_contract.md`.
+- **Verification**: `python check.py` → `Score: 15/15`, `pytest -q test_school_repo.py` → `5 passed`; full `pytest` → 305 passed, `ruff check .` clean; a manual run against a temp SQLite file showed 201 / 404 / 401 and the row still listed after re-creating the app.
+
+## Member: long_th
+
+### Session: Lab 4 config, dependencies and packaging (issue #13)
+- **Date**: 2026-11-05
+- **Tool**: Claude Code
+- **Prompt**: Do the long_th tasks of the Lab 4 plan: add the API settings, merge FastAPI/httpx/uvicorn into the dependency files, package `assistant_api`, extend `.env.example`, add tests.
+- **Kept**: Six new `Settings` fields read from `ASSISTANT_*` variables, the admin key hidden from `repr()`, validation raising `ConfigError`, pinned versions in `requirements.txt` and ranges in `pyproject.toml`, and `tests/test_config_api.py` (24 tests, no existing test modified).
+- **Changed**: The AI-written commit was cherry-picked onto the member's own branch. `ruff check` and `pytest` were run against it (all clean) before it was pushed.
+
+### Session: Lab 5 database settings and review of practice answers (issue #31)
+- **Date**: 2026-11-12
+- **Tool**: Claude Code
+- **Prompt**: (1) Do the long_th config task of the Lab 5 plan: database URL, secret salt for hashing session ids, `sqlmodel` dependency. (2) Review my SQL Q1-Q15 and `school_repo.py` D1-D3 and check the commit on my branch. (3) Draft the H2 question and query (`submissions/lab05/long_th/h2.md`).
+- **Kept**: `db_url` and `hash_salt` settings (salt hidden from `repr()`, minimum length, no default, `require_hash_salt()` failing loudly), `sqlmodel==0.0.22` pinned, and `tests/test_config_db.py` (17 tests, no existing test modified).
+- **Changed**: Claude Code reviewed the practice answers (Q1-Q15, D1-D3; see the next entry for the other assistant used while writing them) and pointed out `con.commit;` (missing parentheses, so inserts were not saved), `credits >= 4` instead of `= 4` in Q6, a missing `ORDER BY` in Q8, and a wrongly named file (`my_answer.sql`). The member fixed the file name, the commit call and Q6; the AI added the Q8 `ORDER BY` and removed stray semicolons/whitespace. The scores in the folder README are the member's own `check.py` / `pytest` results. Claude Code also drafted the H2 question and its SQL query (validated for syntax on a stand-in table); the member ran it on their own seeded `assistant.db` and Claude Code transcribed the output from their terminal screenshot and wrote the short interpretation in `h2.md`. Claude Code also gave a small script to patch R1/R2 (from tutorial E.4/E.5) into the local starter `db.py` so that `seed.py` could run.
+
+### Session: Lab 5 practice, editor assistant (Q1-Q15, D1-D3)
+- **Date**: 2026-11-12
+- **Tool**: Gemini (chat assistant in the code editor)
+- **Prompt**: Help with `school_repo.py` (the `transcript` JOIN query, D3) and with running `pytest`.
+- **Kept**: The code it suggested for `school_repo.py`, in particular the `transcript` JOIN query (D3), which is identical to the code shown in its chat panel. It also explained that the `pytest` failure came from an older system Python and how to recreate the virtual environment with Python 3.10.
+- **Changed**: Used its suggestions and then tested them myself: `python check.py` gives 15/15 and `pytest -q test_school_repo.py` gives 5 passed. No other practice answers were taken from it.
+
+## Member: nhat_npm
+
+### Session: Lab 5 individual practice and privacy review
+- **Date:** 2026-11-13
+- **Tool:** OpenAI Codex
+- **Prompt:** "Pull latest main, copy the Lab 5 materials, and complete Nhat_NPM's assigned tasks."
+- **Kept:** The supplied SQL question markers, checker, repository tests, and Lab 5 database contracts.
+- **Changed:** Implemented Q1-Q15 and D1-D3 in my individual folder, added H2 with a result from synthetic data, and completed the data-model/privacy review using the starter schema and tutorial.
+- **Verification:** `python check.py` reported `Score: 15/15`; `pytest -q test_school_repo.py` reported `5 passed`. The H2 dataset has 300 synthetic interactions; a temporary runtime shim supplied the still-pending R1 feedback insert so the seed script could finish. No team implementation files were changed for the shim.
+
 ## Member: truyen_lp
 
 ### Session: Lab 5 SQL/Python Practice & Assistant Analytics Queries (F1–F3)
@@ -116,3 +192,13 @@ Record of AI-assistant usage across the refactoring process (as required by `doc
   1. Kept `feat/lab05-practice-truyen_lp` strictly scoped to `submissions/lab05/truyen_lp/` and logged AI usage in `feat/lab05-queries-truyen_lp` to satisfy the practice PR folder rule and avoid conflicts.
   2. Added `AND i.topic IS NOT NULL` in F3 so thumbs-down counts rank named handbook topics (`H26-*`) rather than grouping `NULL` non-rule topics.
   3. Verified `check.py` (`Score: 15/15`), `pytest -q test_school_repo.py` (`5 passed`), `ruff check .`, full `pytest` (`303 passed`), and all F1–F3/H2 queries against a 300-row seeded `assistant.db` (using an in-memory R1 shim while PR #45 is pending).
+
+
+## Member: nhat_dm
+
+### Session: Lab 6 RAG, Grounding, Evaluation, and Individual Practice (issue #58)
+- **Date**: 2026-11-20
+- **Tool**: Antigravity
+- **Prompt**: "Review issue #58 and lab06 starter; implement mini_search S1-S3, execute path comparison eval, design 5 evaluation cases E41-E45, and draft reflection."
+- **Kept**: S1 inverted index building, S2 scoring, and S3 top-k sorting in `submissions/lab06/nhat_dm/mini_search.py`; H1 cases E41–E45 in `h1_cases.jsonl` (3 verified handbook/services/fees targets + 2 abstains for out-of-scope and privacy); and H2 open-book exam reflection highlighting code grounding checks and min_score thresholds.
+- **Verification**: `pytest -q test_mini_search.py` passed (4/4); `python eval/compare_paths.py` evaluated at 21/25 correct with all 5 new cases passing on retrieval and stub LLM; `python submissions/lab06/check.py nhat_dm` reports 6/6 points and all items [PASS].
