@@ -199,6 +199,25 @@ Individual work: `submissions/lab07/<member>/`, checked with `python submissions
 Team plan: `docs/team-plan-lab07.md`.
 
 ---
+## Lab 8: testing, debugging & red teaming
+
+The Lab 8 app lives in [`lab08/starter/`](lab08/starter/README.md): the Lab 7 app plus a prompt-injection guard
+(`src/assistant_core/guard.py`), a security regression suite and a red-team runner. The warm-up with three seeded bugs is
+in `lab08/practice/`. Give the starter **its own** virtual environment:
+
+```bash
+cd lab08/starter
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt && pip install -e .
+cp .env.example .env
+pytest -q                                              # 63 passed once G1 is merged
+python redteam/run_redteam.py                          # red-team report, 12/12 once G1 is merged
+```
+
+Individual work: `submissions/lab08/<member>/`, checked with `python submissions/lab08/check.py <member>`.
+Team plan: `docs/team-plan-lab08.md`.
+
+---
 ## Testing & Code Quality
 
 The test suite includes characterization tests verifying backwards compatibility against the legacy monolith, as well as comprehensive unit tests for each module.

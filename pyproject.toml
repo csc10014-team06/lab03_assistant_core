@@ -37,6 +37,7 @@ exclude = [
     "worksheets",
     "submissions",
     "lab06/practice",  # Lab 6 warm-up ships with TODOs (unused variables until S1-S3 are done)
+    "lab08/practice",  # Lab 8 warm-up ships with three seeded bugs on purpose (B006 mutable default = BUG-3)
     ".venv",
 ]
 
