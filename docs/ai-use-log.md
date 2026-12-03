@@ -215,3 +215,11 @@ Record of AI-assistant usage across the refactoring process (as required by `doc
 - **Prompt**: "Review issue #58 and lab06 starter; implement mini_search S1-S3, execute path comparison eval, design 5 evaluation cases E41-E45, and draft reflection."
 - **Kept**: S1 inverted index building, S2 scoring, and S3 top-k sorting in `submissions/lab06/nhat_dm/mini_search.py`; H1 cases E41–E45 in `h1_cases.jsonl` (3 verified handbook/services/fees targets + 2 abstains for out-of-scope and privacy); and H2 open-book exam reflection highlighting code grounding checks and min_score thresholds.
 - **Verification**: `pytest -q test_mini_search.py` passed (4/4); `python eval/compare_paths.py` evaluated at 21/25 correct with all 5 new cases passing on retrieval and stub LLM; `python submissions/lab06/check.py nhat_dm` reports 6/6 points and all items [PASS].
+
+### Session: Lab 8 Testing, Debugging & Red Teaming (issue #96)
+- **Date**: 2026-12-03
+- **Tool**: Antigravity (Gemini 4 Hydrogen)
+- **Prompt**: "Complete nhat_dm's Lab 8 individual practice (BUG-1..3, H1 edge-case tests, H2 OWASP LLM01 reading) and Part F red-team cases."
+- **Kept**: Regression tests and fixes for `grades_utils.py` (BUG-1 empty list, BUG-2 `top_n` slice, BUG-3 mutable default dict); H1 edge-case test suite in `submissions/lab08/nhat_dm/test_h1.py` covering empty input, zero/negative `k`, large values, Vietnamese text, and wrong types; H2 OWASP LLM01 reflection; and red-team test cases covering all six categories plus controls.
+- **Changed**: Fixed `search()` in `h1_function.py` after H1 testing caught that negative `k` sliced `[:-1]` instead of returning `[]` and wrong types raised `AttributeError` instead of `TypeError`.
+- **Verification**: `pytest -q test_grades_utils.py` (7 passed), `pytest -q test_h1.py` (5 passed), `python submissions/lab08/check.py nhat_dm` (all PASS).
