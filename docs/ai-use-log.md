@@ -87,6 +87,23 @@ Record of AI-assistant usage across the refactoring process (as required by `doc
   5. Used AI assistance to prepare Conventional Commits, the PR description, and peer review comments.
 - **Human contribution**: Executed all commands and tests locally, manually verified the running UI, conducted the real-user test, confirmed the observations, and reviewed the suggested changes before committing.
 - **Verification**: Streamlit warm-up — 4/4 tests passed; Lab 7 starter — 49 tests passed with one deprecation warning; submission checker — all PASS; usability checklist — 9/10 ticked with one explained item; PR #83 — 14/14 CI checks passed.
+### Session 7: Lab 8 Testing, Debugging and Regression Tests
+
+- **Date**: 2026-12-04
+- **Tool**: ChatGPT (OpenAI)
+- **Prompt**: Guide me step by step through Lab 8 seeded bugs, regression testing, debugging, H1 edge-case testing, H2 reading reflection, and Git workflow.
+- **Kept**: The original practice structure, four happy-path tests, bug reports, and the Lab 3 `load_handbook()` implementation.
+- **Changed**:
+  1. Fixed BUG-1 (division by zero), BUG-2 (off-by-one slicing), and BUG-3 (mutable default argument), adding one regression test for each.
+  2. Used Python's `pdb` debugger instead of VS Code to inspect variables and identify the slicing error in `top_n()`.
+  3. Added five H1 tests for the AI-assisted `load_handbook()` function from Lab 3, Session 1, covering empty input, zero ID, 10,000 records, Vietnamese text, and invalid field types.
+  4. Used AI assistance to draft the H2 reflection on indirect prompt injection and the limitations of grounding checks.
+- **Human contribution**: Executed all commands locally, reproduced each bug, verified failing tests before applying fixes, inspected debugger variables, restored the BUG-2 fix after regression verification, and reviewed the changes before committing.
+- **Verification**:
+  - Lab 8 starter baseline: 61 passed, 2 expected G1 failures, 1 deprecation warning.
+  - Warm-up: 7/7 tests passed.
+  - Undo verification: reverting BUG-2 produced 1 failed and 6 passed; restoring the fix returned all seven tests to passing.
+  - H1: 5/5 tests passed in 0.03s. No implementation changes were required for `load_handbook()`.
 
 ## Member: nhat_dm
 
