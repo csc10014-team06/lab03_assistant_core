@@ -32,6 +32,12 @@ Record of AI-assistant usage across the refactoring process (as required by `doc
 - **Usage:** Assisted with implementing inverted index and top-k scoring in `mini_search.py` (S1–S3), explaining A1 abstain and A2 grounding checks, resolving local `.venv` dependency installation (`pydantic`), designing H1 evaluation cases (`E46–E50`), drafting the 3-sentence path comparison and open-book reflection, and analyzing the T7 Option H3 plural-stripping experiment.
 - **Human contribution:** Verified all tests locally (`pytest -q test_mini_search.py` → 4 passed; `pytest -q tests/test_rag.py -k "citation or abstain"` → 2 passed); ran `compare_paths.py` on both the base 20 cases and custom H1 cases (`20/25` passing) and diagnosed why `E46` failed due to premature keyword routing on `"fee"`; tested T7 Option H3 (`tokenize` plural stripping) locally, observed the drop to `15/20` (`E20` false positive above `min_score`), reverted `index.py` to keep the PR scoped strictly to `submissions/lab06/han_htg/`, and validated all deliverables with `python submissions/lab06/check.py han_htg` (`6/6` + bonus).
 
+### Session 6: Lab 8 Testing, Debugging & H1 Edge-Case Verification
+- **Tool:** Gemini
+- **Date:** 2026-12-04
+- **Usage:** Assisted with debugging seeded bugs in `practice/grades_utils.py`, designing edge-case tests in `submissions/lab08/han_htg/test_h1.py` (empty input, zero, large values, Vietnamese text, wrong types) for `search_chunks` (originally drafted in Lab 6 Session 5), and reviewing OWASP LLM01 prompt-injection defenses for `h2_reading.md`.
+- **Human contribution:** Reproduced and fixed BUG-1..3 in `grades_utils.py` (`7 passed`), verified failure by temporarily undoing BUG-2, hardened `search_chunks` with explicit `isinstance` and `top_k <= 0` checks so all 6 tests in `test_h1.py` pass, and verified all deliverables with `python submissions/lab08/check.py han_htg`.
+
 ## Member: vy_th
 ### Session 1: Lab 3 Data Loader Implementation and Testing
 - **Date**: 2026-10-26
