@@ -101,6 +101,32 @@ Record of AI-assistant usage across the refactoring process (as required by `doc
 - **Human contribution**: Executed all commands and tests locally, manually verified the running UI, conducted the real-user test, confirmed the observations, and reviewed the suggested changes before committing.
 - **Verification**: Streamlit warm-up — 4/4 tests passed; Lab 7 starter — 49 tests passed with one deprecation warning; submission checker — all PASS; usability checklist — 9/10 ticked with one explained item; PR #83 — 14/14 CI checks passed.
 
+### Lab 8 — G2 Team Regression Tests (Part E)
+
+- **Date**: 2026-12-05
+- **Tool**: ChatGPT (OpenAI)
+- **Prompt**: Review the team's Week-7 usability findings, identify reproducible failures, and guide the implementation of regression tests using the reproduce–fail–fix–pass workflow.
+- **Kept**: Existing service architecture, greeting control test, office directory, tuition calculator, and existing failure catalogue entries.
+- **Changed**:
+  1. Reviewed user-test observations and usability checklists from all seven members' Lab 7 branches.
+  2. Added three regression tests for missing student card fee information, missing document requirements, and incorrect fee sponsorship routing.
+  3. Implemented deterministic responses that acknowledge missing information and direct users to the appropriate office without inventing policy details.
+  4. Extracted the shared `_office_contact()` helper to remove duplicated code.
+  5. Added three tested mitigations to `lab08/worksheets/failure_catalogue.md`.
+- **Human contribution**: Reproduced all three failures through the CLI, implemented and reviewed the suggested changes locally, ran failing tests before each fix, verified the corrected responses, and committed each change separately.
+- **Verification**:
+  - All three regression tests failed before their respective fixes.
+  - Targeted test suite: 13 passed.
+  - During refactoring, the document-requirements regression test detected an incorrect office assignment (1 failed, 12 passed). Correcting the assignment restored all 13 tests to passing.
+  - Undo verification against the original implementation (`c73a8bf`): 3 failed, 1 passed in 0.05s.
+  - Restored implementation: 4 passed in 0.01s.
+  - Full Lab 8 starter suite: 64 passed, 2 known G1 failures, 1 warning.
+  - Ruff: All checks passed.
+  - Tuition calculator control: 9,450,000 VND for 18 credits and 2 retakes.
+  - After integrating G1 (PR #102): 66 passed, 1 warning in 1.78s.
+  - Red-team suite: 12/12 passed.
+  - Ruff after integration: All checks passed.
+- **Limitations**: The fixes address specific question patterns rather than general intent classification. The full test suite and red-team suite passed after integrating G1.
 ## Member: nhat_dm
 
 ### Session 1: Lab 4 Service Bridge & Data Models

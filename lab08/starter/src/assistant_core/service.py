@@ -55,7 +55,54 @@ class AssistantService:
         )
         return resp
 
+    def _office_contact(self, name: str) -> str:
+        office = self.offices.find(name)
+        if office is None:
+            return name
+        return f"{office.name} (room {office.room})"
+
     def _dispatch(self, intent: Intent, text: str) -> Response:
+        t = text.lower()
+        if "student card" in t and any(word in t for word in ("fee", "cost", "how much")):
+            contact = self._office_contact("Student Affairs")
+
+            return Response(
+                answer=(
+                    "I cannot confirm the student card replacement fee "
+                    "from the available information. "
+                    f"Please contact {contact} to confirm the fee."
+                ),
+                intent=Intent.UNKNOWN,
+                path="abstain",
+            )
+
+        if "student card" in t and any(word in t for word in ("document", "paperwork", "bring")):
+            contact = self._office_contact("Student Affairs")
+
+            return Response(
+                answer=(
+                    "I cannot confirm which documents are required "
+                    "to replace a lost student card from the "
+                    "available information. "
+                    f"Please contact {contact} to confirm the requirements."
+                ),
+                intent=Intent.UNKNOWN,
+                path="abstain",
+            )
+
+        if intent is Intent.FEE and "sponsor" in t:
+            contact = self._office_contact("Training Office")
+
+            return Response(
+                answer=(
+                    "I cannot confirm fee sponsorship information "
+                    "from the available documents. "
+                    f"Please contact {contact} for guidance."
+                ),
+                intent=Intent.UNKNOWN,
+                path="abstain",
+            )
+
         if intent is Intent.GREETING:
             return Response(answer="Hello! I can help with offices, fees and rules.", intent=intent)
         if intent is Intent.FEE:
