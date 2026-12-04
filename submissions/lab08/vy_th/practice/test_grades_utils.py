@@ -27,4 +27,10 @@ def test_bug2_top_n_returns_n():
     assert top_n(scores, 3) == ["An", "Chi", "Binh"]
 
 
-# def test_bug3_add_grade_new_book_each_time(): ...
+def test_bug3_add_grade_new_book_each_time():
+    first = add_grade("An", 9)
+    second = add_grade("Binh", 8)
+
+    assert first == {"An": [9]}
+    assert second == {"Binh": [8]}
+    assert first is not second
