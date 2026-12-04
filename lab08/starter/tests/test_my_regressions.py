@@ -42,4 +42,13 @@ def test_lost_card_documents_missing_information(service):
     assert "i.102" in answer
 
 
-# def test_<your_bug_3>(...):
+def test_fee_sponsorship_not_tuition_calculation(service):
+    """Sponsorship questions must not trigger tuition calculation."""
+    response = service.handle(Message(text="fees sponsor"))
+    answer = response.answer.lower()
+
+    assert "how many credits" not in answer
+    assert "sponsor" in answer
+    assert "cannot confirm" in answer
+    assert "training office" in answer
+    assert "i.101" in answer

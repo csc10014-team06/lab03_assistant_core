@@ -90,6 +90,22 @@ class AssistantService:
                 path="abstain",
             )
 
+        if intent is Intent.FEE and "sponsor" in t:
+            office = self.offices.find("Training Office")
+            contact = "Training Office"
+            if office is not None:
+                contact = f"{office.name} (room {office.room})"
+
+            return Response(
+                answer=(
+                    "I cannot confirm fee sponsorship information "
+                    "from the available documents. "
+                    f"Please contact {contact} for guidance."
+                ),
+                intent=Intent.UNKNOWN,
+                path="abstain",
+            )
+
         if intent is Intent.GREETING:
             return Response(answer="Hello! I can help with offices, fees and rules.", intent=intent)
         if intent is Intent.FEE:
