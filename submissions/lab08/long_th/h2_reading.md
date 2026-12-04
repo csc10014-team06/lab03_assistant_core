@@ -1,4 +1,8 @@
-# H2: reading
+# Lab 8 H2 — long_th
 
-An attack I had not thought of is indirect prompt injection (OWASP LLM01): instructions hidden in a document the assistant retrieves, such as a handbook page, rather than typed by the user.
-Our layers would only partly stop it: the guard in `guard.py` checks the user's message, not retrieved text, but the grounding/abstain check and the fact that tools (`calc_fee`) validate arguments with a schema limit what injected text could do.
+Reading (20 minutes): pytest *Get started* (docs.pytest.org) and the prompt-injection entry (LLM01) of the
+OWASP Top 10 for LLM Applications (genai.owasp.org). One sentence for each question, after the bold text.
+
+**1. An attack I had not thought of:** Indirect prompt injection, where instructions are hidden in a document the assistant retrieves (for example a handbook page) instead of being typed by the user.
+
+**2. Which of our layers would stop it, and how:** The guard in `guard.py` only checks the user's message, so it would not catch it, but the grounding/abstain check and the schema validation of tool arguments (`calc_fee`) limit what injected text could make the assistant do.
