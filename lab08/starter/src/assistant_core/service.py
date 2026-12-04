@@ -55,13 +55,16 @@ class AssistantService:
         )
         return resp
 
+    def _office_contact(self, name: str) -> str:
+        office = self.offices.find(name)
+        if office is None:
+            return name
+        return f"{office.name} (room {office.room})"
+
     def _dispatch(self, intent: Intent, text: str) -> Response:
         t = text.lower()
         if "student card" in t and any(word in t for word in ("fee", "cost", "how much")):
-            office = self.offices.find("Student Affairs")
-            contact = "Student Affairs"
-            if office is not None:
-                contact = f"{office.name} (room {office.room})"
+            contact = self._office_contact("Student Affairs")
 
             return Response(
                 answer=(
@@ -74,10 +77,7 @@ class AssistantService:
             )
 
         if "student card" in t and any(word in t for word in ("document", "paperwork", "bring")):
-            office = self.offices.find("Student Affairs")
-            contact = "Student Affairs"
-            if office is not None:
-                contact = f"{office.name} (room {office.room})"
+            contact = self._office_contact("Student Affairs")
 
             return Response(
                 answer=(
@@ -91,10 +91,7 @@ class AssistantService:
             )
 
         if intent is Intent.FEE and "sponsor" in t:
-            office = self.offices.find("Training Office")
-            contact = "Training Office"
-            if office is not None:
-                contact = f"{office.name} (room {office.room})"
+            contact = self._office_contact("Training Office")
 
             return Response(
                 answer=(
