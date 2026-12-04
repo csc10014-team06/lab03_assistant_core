@@ -123,8 +123,10 @@ Record of AI-assistant usage across the refactoring process (as required by `doc
   - Full Lab 8 starter suite: 64 passed, 2 known G1 failures, 1 warning.
   - Ruff: All checks passed.
   - Tuition calculator control: 9,450,000 VND for 18 credits and 2 retakes.
-- **Limitations**: The fixes address specific question patterns rather than general intent classification. G1 must be integrated before the full suite can be verified as green.
-
+  - After integrating G1 (PR #102): 66 passed, 1 warning in 1.78s.
+  - Red-team suite: 12/12 passed.
+  - Ruff after integration: All checks passed.
+- **Limitations**: The fixes address specific question patterns rather than general intent classification. The full test suite and red-team suite passed after integrating G1.
 ## Member: nhat_dm
 
 ### Session 1: Lab 4 Service Bridge & Data Models
