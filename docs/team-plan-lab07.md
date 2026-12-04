@@ -1,8 +1,8 @@
 # Lab 7 — Team plan: user interface + usability test
 
 Source: the Lab 7 materials from the `lab_materials` branch, now in `lab07/` (`practice/`, `starter/`, `worksheets/`).
-**No Lab 7 task sheet was available when this was written**, so there are no point values or exact deadlines below.
-Check them against the sheet once the professor publishes it, and update this file and the issues.
+The Lab 7 tutorial was not available when this was written; H2 was added later from its page 15 (as quoted in the
+review of PR #82), where the user test (our T3) is called **H1**. Points and deadlines: check them against the tutorial.
 
 ## 1. Tasks
 
@@ -11,9 +11,10 @@ Check them against the sheet once the professor publishes it, and update this fi
 | **T1** Streamlit warm-up U2–U4 | every member | `submissions/lab07/<member>/hello_streamlit.py` | `pytest -q test_hello_streamlit.py` → 4 passed |
 | **T2** Usability checklist on the running app | every member | `submissions/lab07/<member>/usability_checklist.md` | every item ticked, or unticked with the reason after ` — ` |
 | **T3** 10-minute user test with someone outside the team | every member | `submissions/lab07/<member>/user_test_observations.md` | tester first name + date, ≥ 3 complete observation rows |
+| **H2** Google PAIR reflection | every member | `submissions/lab07/<member>/h2_reflection.md` (new file) | 2 sentences from the PAIR chapters *Feedback + Control* and *Errors + Graceful Failure*: one idea applied in this lab, one idea you would add |
 | **Team** one UI fix from the user tests, merge, tag | Tech Lead (long_th) | `lab07/starter/ui/` | fix merged, its commit linked in the worksheets, tag pushed |
 
-`python submissions/lab07/check.py <member>` checks T1–T3. Run it with the Lab 7 venv, because T1 needs Streamlit.
+`python submissions/lab07/check.py <member>` checks T1–T3 and H2. Run it with the Lab 7 venv, because T1 needs Streamlit.
 
 ## 2. What was added to the materials to make them run
 
