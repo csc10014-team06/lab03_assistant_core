@@ -3,7 +3,7 @@
 Function under test: search
 Where it lives: submissions/lab06/nhat_dm/mini_search.py::search (copied to h1_function.py)
 Written by AI: Antigravity (Lab 6, docs/ai-use-log.md)
-Result: fixed: added validation for k <= 0 (negative k previously sliced [:-1]) and explicit TypeError checks for wrong input types
+Result: fixed: added validation for k <= 0 (negative k previously sliced [:-1]) and explicit TypeError checks
 
 Write at least five tests. Cover edge cases: empty input, zero, very large values, Vietnamese text, wrong types.
 If a test fails, fix the function (or rewrite it yourself) and keep the test. Run from this folder with the Lab 8 venv:
