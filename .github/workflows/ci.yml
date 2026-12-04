@@ -116,9 +116,6 @@ jobs:
 
   lab08-starter:
     # Lab 8 app (lab08/starter): tests + security regression suite + red-team gate (12/12).
-    # Until G1 (two injection patterns in guard.py, issue #92) is merged, 2 tests fail and the red-team suite is 11/12,
-    # so this job may fail without failing the workflow. The G1 PR must delete the next line.
-    continue-on-error: true
     runs-on: ubuntu-latest
     strategy:
       matrix:

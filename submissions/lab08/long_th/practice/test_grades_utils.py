@@ -18,7 +18,19 @@ def test_letter():
     assert [letter(x) for x in (9, 7.5, 6, 4.5, 2)] == ["A", "B", "C", "D", "F"]
 
 
-# ---- your regression tests (one per bug report) -----------------------------
-# def test_bug1_average_empty(): ...
-# def test_bug2_top_n_returns_n(): ...
-# def test_bug3_add_grade_new_book_each_time(): ...
+# ---- regression tests (one per bug report) ---------------------------------
+def test_bug1_average_empty():
+    assert average([]) == 0.0
+
+
+def test_bug2_top_n_returns_n():
+    scores = {"An": 9, "Binh": 7, "Chi": 8}
+    assert top_n(scores, 2) == ["An", "Chi"]
+    assert len(top_n(scores, 3)) == 3
+
+
+def test_bug3_add_grade_new_book_each_time():
+    first = add_grade("An", 8.0)
+    second = add_grade("Binh", 7.0)
+    assert second == {"Binh": [7.0]}
+    assert first == {"An": [8.0]}

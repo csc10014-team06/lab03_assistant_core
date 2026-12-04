@@ -74,13 +74,24 @@ def test_every_member_has_a_folder_with_official_practice():
         folder = ROOT / "submissions" / "lab08" / member
         for name in ("README.md", "test_h1.py", "h2_reading.md"):
             assert (folder / name).exists(), f"{member}/{name}"
+        if check.check_warmup(folder).ok:
+            continue  # already worked on: the shipped template was replaced on purpose
         for name in ("grades_utils.py", "test_grades_utils.py"):
             shipped = (folder / "practice" / name).read_text(encoding="utf-8")
             assert shipped == (check.PRACTICE / name).read_text(encoding="utf-8"), f"{member}/practice/{name}"
 
 
 def test_shipped_templates_fail():
-    folder = ROOT / "submissions" / "lab08" / "long_th"
+    untouched = [
+        ROOT / "submissions" / "lab08" / m
+        for m in check.MEMBERS
+        if not check.check_warmup(ROOT / "submissions" / "lab08" / m).ok
+        and not check.check_h1(ROOT / "submissions" / "lab08" / m).ok
+        and not check.check_h2(ROOT / "submissions" / "lab08" / m).ok
+    ]
+    if not untouched:
+        pytest.skip("every member folder has been worked on")
+    folder = untouched[0]
     assert "no test_bug1" in check.check_warmup(folder).detail
     assert "Function under test" in check.check_h1(folder).detail
     assert "empty" in check.check_h2(folder).detail

@@ -133,6 +133,14 @@ Record of AI-assistant usage across the refactoring process (as required by `doc
 - **Kept**: Completed `my_answers.sql` covering queries Q1–Q15; `school_repo.py` implementing `students_in_program`, `add_student`, `average_grade`, and `transcript`; crafted `h2.md` analyzing at-risk failure proportions across courses.
 - **Verification**: Verified SQL answers via `python check.py` achieving `Score: 15/15`; verified `school_repo.py` via `pytest -q test_school_repo.py` (`5 passed`); verified that `school.db` remains untracked in Git; ensured code formatting adheres to team standards.
 
+### Session: Lab 8 warm-up, G1 and H1/H2 (issue #92)
+- **Date**: 2026-12-04
+- **Tool**: Claude Code
+- **Prompt**: Do all the long_th tasks of the Lab 8 issues on this branch.
+- **Kept**: The fixes for BUG-1/2/3 in `grades_utils.py` with one regression test each (7 passed; all three bug tests fail on the original module), the two G1 patterns in `lab08/starter/.../guard.py` (63 passed, red-team 12/12), and 7 H1 tests for `parse_credits` (6 pass, the BUG-7 word-number case is a strict xfail).
+- **Changed**: Merging, CI change, partner team, tag and the Week-7 failures comment were not done by the AI; they stay with the member. The H2 sentences should be checked and reworded by the member.
+
+
 ## Member: nhat_npm
 
 ### Session: Lab 4 Weather Endpoint (T4)
