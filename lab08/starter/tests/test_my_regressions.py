@@ -13,6 +13,19 @@ def test_example_greeting_still_works(service):
     assert "Hello" in service.handle(Message(text="hi")).answer
 
 
-# def test_<your_bug_1>(...):
+def test_lost_card_fee_missing_information(service):
+    """A card replacement fee is not a tuition calculation."""
+    response = service.handle(
+        Message(text="How much is the fee to replace a lost student card?")
+    )
+    answer = response.answer.lower()
+
+    assert "how many credits" not in answer
+    assert "fee" in answer
+    assert "student affairs" in answer
+    assert "i.102" in answer
+    assert "cannot confirm" in answer
+
+
 # def test_<your_bug_2>(...):
 # def test_<your_bug_3>(...):
