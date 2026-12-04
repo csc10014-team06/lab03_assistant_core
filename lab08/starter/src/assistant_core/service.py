@@ -72,6 +72,24 @@ class AssistantService:
                 intent=Intent.UNKNOWN,
                 path="abstain",
             )
+
+        if "student card" in t and any(word in t for word in ("document", "paperwork", "bring")):
+            office = self.offices.find("Student Affairs")
+            contact = "Student Affairs"
+            if office is not None:
+                contact = f"{office.name} (room {office.room})"
+
+            return Response(
+                answer=(
+                    "I cannot confirm which documents are required "
+                    "to replace a lost student card from the "
+                    "available information. "
+                    f"Please contact {contact} to confirm the requirements."
+                ),
+                intent=Intent.UNKNOWN,
+                path="abstain",
+            )
+
         if intent is Intent.GREETING:
             return Response(answer="Hello! I can help with offices, fees and rules.", intent=intent)
         if intent is Intent.FEE:

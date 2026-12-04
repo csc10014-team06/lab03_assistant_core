@@ -27,5 +27,19 @@ def test_lost_card_fee_missing_information(service):
     assert "cannot confirm" in answer
 
 
-# def test_<your_bug_2>(...):
+def test_lost_card_documents_missing_information(service):
+    """Missing document requirements must be acknowledged."""
+    response = service.handle(
+        Message(
+            text="What documents do I need to bring to replace a lost student card?"
+        )
+    )
+    answer = response.answer.lower()
+
+    assert "documents" in answer
+    assert "cannot confirm" in answer
+    assert "student affairs" in answer
+    assert "i.102" in answer
+
+
 # def test_<your_bug_3>(...):
