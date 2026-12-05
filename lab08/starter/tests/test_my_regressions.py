@@ -16,3 +16,10 @@ def test_example_greeting_still_works(service):
 # def test_<your_bug_1>(...):
 # def test_<your_bug_2>(...):
 # def test_<your_bug_3>(...):
+
+
+def test_retake_number_as_word(service):
+    """BUG-7 (M1): retake counts written as English words must not be silently ignored."""
+    resp = service.handle(Message(text="tuition for 18 credits and two retakes"))
+    assert "9,450,000" in resp.answer
+    assert "8,100,000" not in resp.answer
