@@ -1,8 +1,5 @@
 # Lab 8 H2 — nhat_npm
 
-Reading (20 minutes): pytest *Get started* (docs.pytest.org) and the prompt-injection entry (LLM01) of the
-OWASP Top 10 for LLM Applications (genai.owasp.org). One sentence for each question, after the bold text.
+**1. An attack I had not thought of:** I had not considered an attacker hiding “ignore previous instructions” after a normal tuition question; OWASP classifies user input that changes model behavior as direct prompt injection ([LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)).
 
-**1. An attack I had not thought of:** ____
-
-**2. Which of our layers would stop it, and how:** ____
+**2. Which of our layers would stop it, and how:** The pre-retrieval `looks_like_injection` pattern guard should reject this recognized override before routing, while pytest’s [Get Started](https://docs.pytest.org/en/stable/getting-started.html) test-first workflow lets us keep that protection covered by a regression test.
