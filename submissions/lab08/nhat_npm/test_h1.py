@@ -1,21 +1,55 @@
 """Lab 8 H1 — prove it, or replace it (nhat_npm).
 
-Function under test: ____
-Where it lives: ____  (file and function name)
-Written by AI: ____  (tool + week, the matching row in docs/ai-use-log.md)
-Result: ____  (all tests passed as written / fixed: what was wrong / rewritten myself: why)
+Function under test: add_student
+Where it lives: h1_utils.py, function add_student
+Written by AI: OpenAI Codex assisted with this function in Lab 5 (see docs/ai-use-log.md)
+Result: rewritten with input validation after six edge cases failed against the original.
 
-Write at least five tests. Cover edge cases: empty input, zero, very large values, Vietnamese text, wrong types.
-If a test fails, fix the function (or rewrite it yourself) and keep the test. Run from this folder with the Lab 8 venv:
-    pytest -q test_h1.py
-
-Imports resolve to the Lab 8 venv, so `from assistant_core... import ...` is the code in lab08/starter/src. If your
-function lives somewhere else (an earlier lab, the repo-root package), copy it into this folder (e.g. h1_function.py)
-and import it from there.
+These tests cover empty input, zero and very large values, Vietnamese text, and wrong types.
 """
 
-# from assistant_core.tools import parse_credits   # example import: replace with your function
+import sqlite3
+
+import pytest
+
+from h1_utils import add_student
 
 
-# def test_<function>_empty_input():
-#     ...
+@pytest.fixture
+def con():
+    connection = sqlite3.connect(":memory:")
+    connection.execute(
+        "CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT NOT NULL, year INTEGER NOT NULL, program TEXT NOT NULL)"
+    )
+    yield connection
+    connection.close()
+
+
+def test_empty_name_is_rejected(con):
+    with pytest.raises(ValueError, match="name"):
+        add_student(con, "", 1, "CS")
+
+
+def test_zero_year_is_rejected(con):
+    with pytest.raises(ValueError, match="year"):
+        add_student(con, "An", 0, "CS")
+
+
+def test_very_large_year_is_rejected(con):
+    with pytest.raises(ValueError, match="year"):
+        add_student(con, "An", 10**100, "CS")
+
+
+def test_vietnamese_name_is_preserved(con):
+    add_student(con, "Nguyễn Thị Ánh", 1, "CS")
+    row = con.execute("SELECT name FROM students").fetchone()
+    assert row == ("Nguyễn Thị Ánh",)
+
+
+@pytest.mark.parametrize(
+    ("name", "year", "program"),
+    [(123, 1, "CS"), ("An", "1", "CS"), ("An", 1, 5)],
+)
+def test_wrong_input_types_are_rejected(con, name, year, program):
+    with pytest.raises(TypeError):
+        add_student(con, name, year, program)

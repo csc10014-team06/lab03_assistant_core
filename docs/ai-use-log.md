@@ -202,6 +202,14 @@ Record of AI-assistant usage across the refactoring process (as required by `doc
 - **Changed:** Implemented Q1-Q15 and D1-D3 in my individual folder, added H2 with a result from synthetic data, and completed the data-model/privacy review using the starter schema and tutorial.
 - **Verification:** `python check.py` reported `Score: 15/15`; `pytest -q test_school_repo.py` reported `5 passed`. The H2 dataset has 300 synthetic interactions; a temporary runtime shim supplied the still-pending R1 feedback insert so the seed script could finish. No team implementation files were changed for the shim.
 
+### Session: Lab 8 individual warm-up, H1 and H2
+- **Date:** 2026-12-06
+- **Tool:** OpenAI Codex
+- **Prompt:** Complete the nhat_npm individual tasks from Lab 8 after the G1 merge.
+- **Kept:** The supplied BUG-1..3 reports and the AI-assisted Lab 5 `add_student` routine as the H1 subject.
+- **Changed:** Added regression tests for the three seeded grade utility bugs and fixed the empty average, `top_n` slice, and shared default book. Added seven H1 edge-case tests and input validation to the Lab 8 copy of `add_student`; wrote the two H2 reading responses.
+- **Verification:** `pytest -q test_grades_utils.py` → 7 passed; `pytest -q test_h1.py` → 7 passed; `python submissions/lab08/check.py nhat_npm` → all four items [PASS]. Temporarily reverting the BUG-2 slice made `test_bug2_top_n_returns_n_students` fail, then the fix was restored.
+
 ## Member: truyen_lp
 
 ### Session: Lab 5 SQL/Python Practice & Assistant Analytics Queries (F1–F3)
