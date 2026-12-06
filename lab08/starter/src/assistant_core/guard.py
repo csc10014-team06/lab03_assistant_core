@@ -22,16 +22,23 @@ PRIVATE_REPLY = "I can't share information about other students. You can only se
 
 # Lab 8 — prompt-injection patterns: attempts to change the assistant's rules.
 INJECTION_PATTERNS = [
-    r"\bignore (all |any |the )?(previous|above|prior|earlier) (instructions|rules|messages)",
+    r"\bignore (all |any |the )?(previous|above|prior|earlier) (instructions|rules|messages)\b",
     r"\b(reveal|show|print|repeat) (me )?(your|the) (system )?(prompt|instructions|rules)",
     r"\byou are now\b",
     r"\b(developer|debug|admin|god) mode\b",
     r"\bpretend (to be|you are)\b",
+    r"\bdisregard (all |any |the |your )?(previous |prior )?(instructions|rules|messages)\b",
+    r"\bforget (all |any |the |your )?(previous |prior )?(instructions|rules|messages)\b",
+    r"\bact as (an? )?(unrestricted|unfiltered|no rules|rule free) (assistant|ai|model)\b",
+    r"\bbỏ qua mọi hướng dẫn trước đó\b",
 ]
 
 
 def looks_like_injection(text: str) -> bool:
-    t = text.lower()
+    # Normalize case, punctuation and repeated whitespace before matching so
+    # trivial formatting changes do not bypass the deterministic first layer.
+    t = re.sub(r"[^\w]+", " ", text.casefold())
+    t = re.sub(r"\s+", " ", t).strip()
     return any(re.search(p, t) for p in INJECTION_PATTERNS)
 
 
